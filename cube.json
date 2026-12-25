@@ -1,7 +1,12 @@
 {
- "state": "FFFRUFRLLULDRRUBBFLFRLFUBBDLFDBDUFDRUDBRLRLLDBBUDBDRUU",
- "before": "",
- "moves": 0,
+ "state": "FFFRUFDBBBRUBRLFUDLFRLFUFDRLFDBDUUURUDBRLRLLDBBUDBDRLL",
+ "before": "FFFRUFRLLULDRRUBBFLFRLFUBBDLFDBDUFDRUDBRLRLLDBBUDBDRUU",
+ "moves": 1,
  "solves": 0,
- "log": []
+ "log": [
+  {
+   "move": "R",
+   "player": "rc3dl"
+  }
+ ]
 }
