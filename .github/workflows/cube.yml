@@ -1,0 +1,40 @@
+name: Turn the cube
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  turn:
+    if: startsWith(github.event.issue.title, 'cube:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # Written by strangers: only ever read as environment data, never pasted into the script.
+      TITLE: ${{ github.event.issue.title }}
+      PLAYER: ${{ github.event.issue.user.login }}
+      ISSUE: ${{ github.event.issue.number }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Turn, commit and answer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Two people can play at once: on a rejected push, replay the move on the newest cube.
+          for attempt in 1 2 3 4 5 6; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            reply="$(python3 scripts/cube.py)"
+            git add cube.json cube.svg
+            if git diff --cached --quiet; then sent=1; break; fi
+            git commit -q -m "Turn the cube (issue $ISSUE)"
+            if git push -q origin HEAD:main; then sent=1; break; fi
+            sleep $((attempt * 2))
+          done
+          [ -n "$sent" ] || reply="Too many people are playing right now. Please try again in a minute."
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "$reply"
+          gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY"

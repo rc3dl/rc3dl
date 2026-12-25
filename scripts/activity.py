@@ -8,19 +8,14 @@ import pathlib
 import subprocess
 import tempfile
 
+from pixel import GREEN, PURPLE, panel
+
 OWNER = AUTHOR = "rc3dl"
 REPOS = ["Fiao.test", "Fia-O", "I.P.T.CH", "P.P.S", "rc3dl"]
 WEEKS = 26
 OUT = pathlib.Path(__file__).resolve().parent.parent / "activity.svg"
 PANAMA = dt.timezone(dt.timedelta(hours=-5))
-GREEN, PURPLE = "#00ff9c", "#a855f7"
 LEVELS = ["#000", "#4a4a4a", "#8a8a8a", "#ffffff", GREEN]
-FONT = {
-    "A": " ### /#   #/#   #/#####/#   #/#   #/#   #", "C": " ####/#    /#    /#    /#    /#    / ####",
-    "T": "#####/  #  /  #  /  #  /  #  /  #  /  #  ", "I": "#####/  #  /  #  /  #  /  #  /  #  /#####",
-    "V": "#   #/#   #/#   #/#   #/#   #/ # # /  #  ", "Y": "#   #/#   #/ # # /  #  /  #  /  #  /  #  ",
-}
-
 
 def commits():
     seen = {}
@@ -36,15 +31,6 @@ def commits():
                 if name == AUTHOR:
                     seen[sha] = dt.datetime.fromtimestamp(int(stamp), PANAMA).date()
     return seen.values()
-
-
-def pixels(word, x, y, c):
-    d = ""
-    for ch in word:
-        for r, row in enumerate(FONT[ch].split("/")):
-            d += "".join(f"M{x + i * c:g} {y + r * c:g}h{c}v{c}h-{c}z" for i, p in enumerate(row) if p == "#")
-        x += 6 * c
-    return f'<path d="{d}"/>'
 
 
 def draw(days, today):
@@ -87,16 +73,9 @@ def draw(days, today):
         mark = f'<tspan fill="{GREEN}">$ </tspan>' if prompt else ""
         text += f'<text x="636" y="{96 + i * 32}" font-size="17" fill="{"#fff" if prompt else "#9a9a9a"}" xml:space="preserve">{mark}{s}</text>'
     label = f"Activity in my public projects, last {WEEKS} weeks: {sum(count.values())} commits on {len(count)} days."
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="252" viewBox="0 0 900 252" role="img" aria-label="{label}">
-<style>text{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace}}</style>
-<rect width="900" height="252" fill="#000"/><rect width="900" height="40" fill="#fff"/>{pixels("ACTIVITY", 20, 12, 2.5)}
-<text x="880" y="25" text-anchor="end" font-size="13">~/last-{WEEKS}-weeks</text>
-{months}{cells}
-<rect x="{left - 3}" y="{up - 3}" width="23" height="{7 * pitch + 1}" fill="none" stroke="{GREEN}" stroke-width="2"><animate attributeName="x" values="{scan}" calcMode="discrete" dur="5.2s" repeatCount="indefinite"/></rect>
-{text}
-<rect x=".5" y=".5" width="899" height="251" fill="none" stroke="#fff" stroke-opacity=".5"/>
-</svg>
-'''
+    frame = (f'<rect x="{left - 3}" y="{up - 3}" width="23" height="{7 * pitch + 1}" fill="none" stroke="{GREEN}" stroke-width="2">'
+             f'<animate attributeName="x" values="{scan}" calcMode="discrete" dur="5.2s" repeatCount="indefinite"/></rect>')
+    return panel(252, "ACTIVITY", f"~/last-{WEEKS}-weeks", label, f"{months}{cells}\n{frame}\n{text}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="56" viewBox="0 0 150 56" role="img" aria-label="Turn R counterclockwise">
+<rect width="150" height="56" fill="#000"/><rect x="14" y="18" width="20" height="20" fill="#a855f7"/>
+<path d="M52 14h4v4h-4zM56 14h4v4h-4zM60 14h4v4h-4zM64 14h4v4h-4zM52 18h4v4h-4zM68 18h4v4h-4zM52 22h4v4h-4zM68 22h4v4h-4zM52 26h4v4h-4zM56 26h4v4h-4zM60 26h4v4h-4zM64 26h4v4h-4zM52 30h4v4h-4zM60 30h4v4h-4zM52 34h4v4h-4zM64 34h4v4h-4zM52 38h4v4h-4zM68 38h4v4h-4zM80 14h4v4h-4zM80 18h4v4h-4zM76 22h4v4h-4z" fill="#fff"/>
+<path d="M121 19h3v3h-3zM124 19h3v3h-3zM127 19h3v3h-3zM130 19h3v3h-3zM118 22h3v3h-3zM133 22h3v3h-3zM118 25h3v3h-3zM133 25h3v3h-3zM112 28h3v3h-3zM115 28h3v3h-3zM118 28h3v3h-3zM121 28h3v3h-3zM124 28h3v3h-3zM133 28h3v3h-3zM115 31h3v3h-3zM118 31h3v3h-3zM121 31h3v3h-3zM133 31h3v3h-3zM118 34h3v3h-3z" fill="#9a9a9a"/>
+<rect x=".5" y=".5" width="149" height="55" fill="none" stroke="#fff" stroke-opacity=".5"/>
+</svg>
