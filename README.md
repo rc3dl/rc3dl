@@ -7,6 +7,8 @@
   <div><a href="https://rc3dl.github.io/I.P.T.CH/"><img src="./projects/open-site.svg" width="50%" alt="Open I.P.T.CH" /></a><a href="https://github.com/rc3dl/I.P.T.CH"><img src="./projects/view-code.svg" width="50%" alt="View the I.P.T.CH code" /></a></div>
   <div><a href="https://github.com/rc3dl/P.P.S"><img src="./projects/pps.svg" width="100%" alt="P.P.S: Promoción 2027 navy and gold access homepage with a white-pixel reveal" /></a></div>
   <div><a href="https://rc3dl.github.io/P.P.S/"><img src="./projects/open-site.svg" width="50%" alt="Open P.P.S" /></a><a href="https://github.com/rc3dl/P.P.S"><img src="./projects/view-code.svg" width="50%" alt="View the P.P.S code" /></a></div>
+  <div><a href="https://github.com/rc3dl/Snake-Evolution"><img src="./projects/snake.svg" width="100%" alt="Snake Evolution: a pixel-art roguelike for PC and Android, with ten levels, shifting paths, cards and lasting upgrades" /></a></div>
+  <div><a href="https://github.com/rc3dl/Snake-Evolution/releases/latest"><img src="./projects/download-apk.svg" width="50%" alt="Download Snake Evolution for Android" /></a><a href="https://github.com/rc3dl/Snake-Evolution"><img src="./projects/view-code.svg" width="50%" alt="View the Snake Evolution source code" /></a></div>
   <div><img src="./activity.svg" width="100%" alt="Commits in my public projects over the last 26 weeks, updated daily" /></div>
   <div><img src="./offscreen.svg" width="100%" alt="Off screen: a Rubik's cube solving itself, a knight's tour and a plotter drawing a robot" /></div>
   <div><img src="./cube.svg" width="100%" alt="Your turn: a Rubik's Cube that visitors solve together. Pick a face below, submit the issue and the cube turns" /></div>
