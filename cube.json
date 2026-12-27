@@ -1,9 +1,13 @@
 {
- "state": "UDDUUUFUDBBBBRRLFBRFFFFLLFLFRBDDDULURUDRLLFRRUBLLBBRDD",
- "before": "FFRUUUFUDBBBBRRLFBFRBFFLLFLLBUDDDULUFRRRLURLDUDDLBBRDD",
- "moves": 13,
+ "state": "FUUUUDDUDBBBBRRLLFRFFFFRLFRFRBDDDULURUDRLLDBLUBLLBFRDB",
+ "before": "UDDUUUFUDBBBBRRLFBRFFFFLLFLFRBDDDULURUDRLLFRRUBLLBBRDD",
+ "moves": 14,
  "solves": 0,
  "log": [
+  {
+   "move": "U'",
+   "player": "rc3dl"
+  },
   {
    "move": "L",
    "player": "rc3dl"
@@ -14,10 +18,6 @@
   },
   {
    "move": "F'",
-   "player": "rc3dl"
-  },
-  {
-   "move": "U'",
    "player": "rc3dl"
   }
  ]
